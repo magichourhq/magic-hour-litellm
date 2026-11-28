@@ -154,7 +154,11 @@ class MagicHourImageProvider(CustomLLM):
         try:
             # httpx defaults to zero transport retries; never enable redirects
             # or retry the paid POST, even when its acceptance is ambiguous.
-            with httpx.Client(base_url=API_BASE, headers={"Authorization": f"Bearer {key}"}, follow_redirects=False) as http:
+            with httpx.Client(
+                base_url=API_BASE,
+                headers={"Authorization": f"Bearer {key}", "X-MagicHour-Source": "litellm"},
+                follow_redirects=False,
+            ) as http:
                 if project_id is None:
                     response = http.post("/v1/ai-image-generator", json=body, timeout=self._remaining(deadline, None))
                     project_id = self._accepted(self._json(response))
@@ -174,7 +178,11 @@ class MagicHourImageProvider(CustomLLM):
                                optional_params, logging_obj, timeout=None, client=None):
         key, body, project_id, deadline = self._prepare(model, prompt, api_key, api_base, optional_params, timeout)
         try:
-            async with httpx.AsyncClient(base_url=API_BASE, headers={"Authorization": f"Bearer {key}"}, follow_redirects=False) as http:
+            async with httpx.AsyncClient(
+                base_url=API_BASE,
+                headers={"Authorization": f"Bearer {key}", "X-MagicHour-Source": "litellm"},
+                follow_redirects=False,
+            ) as http:
                 if project_id is None:
                     response = await http.post("/v1/ai-image-generator", json=body, timeout=self._remaining(deadline, None))
                     project_id = self._accepted(self._json(response))

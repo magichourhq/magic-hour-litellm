@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magic-hour-litellm"
-version = "0.1.1"
+version = "0.1.2"
 description = "Magic Hour image generation through LiteLLM's CustomLLM interface"
 readme = "README.md"
 requires-python = ">=3.10"

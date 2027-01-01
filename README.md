@@ -43,9 +43,17 @@ Anything else fails before a request is sent.
 
 ## Proxy
 
+Run the proxy from the repository root. The Python package doesn't include [examples/proxy.yaml](examples/proxy.yaml). Skip this first block if you already have a checkout.
+
 ```sh
-pip install magic-hour-litellm 'litellm[proxy]' prisma
-export LITELLM_MASTER_KEY='<a private proxy key>'
+git clone https://github.com/magichourhq/magic-hour-litellm.git
+cd magic-hour-litellm
+```
+
+Set `MAGIC_HOUR_API_KEY` on the proxy and export a separate private `LITELLM_MASTER_KEY` for your local clients. This setup uses LiteLLM 1.106.3 or later in the 1.x series to load the installed callback. LiteLLM 1.82.0 works for the SDK but looks for the callback next to the YAML file.
+
+```sh
+python -m pip install magic-hour-litellm 'litellm[proxy]>=1.106.3,<2' prisma
 litellm --config examples/proxy.yaml --host 127.0.0.1 --port 4000
 ```
 
